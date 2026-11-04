@@ -37,5 +37,7 @@ Notes:
 - Go to https://www.discogs.com/settings/developers
 - Press generate new token
 - Copy "Current token" below, paste it into .env_example like this: `DISCOGS_USER_TOKEN=XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX`
+- Optionally set `DEFAULT_MUSIC_DIR` in `.env`: it is used when the music directory argument is omitted
+  (`npm start`, `npm run dev -- --force`). Test tracks live in `test-tracks/` (git-ignored): `npm run start-test`, `npm run dev-test`
 - Rename `.env_example` to `.env`
 - Enjoy

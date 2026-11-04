@@ -23,6 +23,8 @@
    и `.git/config`). Отозвать токен на GitHub (Settings -> Developer settings -> Personal access tokens),
    затем `git remote set-url origin https://github.com/mankey-ru/g-tagger.git` и авторизоваться через
    Git Credential Manager.~~ Сделано 2026-10-25: URL без токена, push через GCM, токен отозван.
-5. пофиксить звёздочки в глоб-паттерне
+5. ~~пофиксить звёздочки в глоб-паттерне~~ Сделано 2026-11-05: `"test/**/*.test.ts"` в кавычках, глоб раскрывает `node --test`.
 6. После одного прохода по большой коллекции удалить из `src/main.ts` временную очистку `TRSN`/`COMM`
    (блок `TEMPORARY` в `tagsToUpdate`) и строку про неё в README.
+7. ~~Тестовые треки переехали из `D:\GTAGGER_TEST_TRACKS` в `test-tracks/` в корне репо: поправить дефолт `--output` в `src/copy-notfound.ts`, добавить `test-tracks/` в `.gitignore`.~~ Сделано 2026-11-05.
+8. ~~Убрать хардкод путей из `package.json`: коллекция -> `DEFAULT_MUSIC_DIR` в `.env` (дефолт аргумента `[dir]`), `P:\GTAGGER_TEST_TRACKS` -> `test-tracks`, удалить `start-all`/`dev-all`.~~ Сделано 2026-11-05.

@@ -5,14 +5,11 @@
   "main": "dist/index.js",
   "scripts": {
     "start": "node .",
-    "start-all": "npm start -- D:\\YandexDisk\\__MUSIC\\!VK-music",
-    "start-test": "npm start -- P:\\GTAGGER_TEST_TRACKS",
+    "start-test": "npm start -- test-tracks",
     "dev": "tsx src/index.ts",
-    "dev-all": "npm run dev -- D:\\YandexDisk\\__MUSIC\\!VK-music --force",
-    "dev-test": "npm run dev -- P:\\GTAGGER_TEST_TRACKS --force",
-    "----- TODO": "пофиксить звёздочки в глоб-паттерне",
-    "test": "tsx --test test/**.test.ts",
-    "test:watch": "tsx --test --watch test/fixWin1251.test.ts",
+    "dev-test": "npm run dev -- test-tracks --force",
+    "test": "tsx --test \"test/**/*.test.ts\"",
+    "test:watch": "tsx --test --watch \"test/**/*.test.ts\"",
     "copy-notfound": "tsx src/copy-notfound.ts",
     "watch": "tsx watch src/index.ts",
     "build": "tsc"
