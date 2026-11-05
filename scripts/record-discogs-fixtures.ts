@@ -57,6 +57,6 @@ for (const searchCase of cases) {
 	fs.writeFileSync(fixturePath(searchCase.name), json);
 	const foundId = result?.discogsReleaseData?.id ?? null;
 	console.log(
-		`${searchCase.name}: ${fixture.requests.length} requests, found release ${foundId}, expected ${searchCase.expectedReleaseId}`,
+		`${searchCase.name}: ${fixture.requests.length} requests, found release ${foundId} at stage ${result?.taggerStage ?? '-'}, expected ${searchCase.expectedReleaseId}`,
 	);
 }

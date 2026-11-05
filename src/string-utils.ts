@@ -119,6 +119,14 @@ export function dropYeWords(str: string): string {
 		.join(' ');
 }
 
+/**
+ * Some downloaded files have the file name with extension in the title tag: "АЙ-АЙ-АЙ (1979).mp3".
+ * The fixed title is also written back to the tag, so this repairs such files.
+ */
+export function removeAudioExtension(title: string): string {
+	return title.replace(/\.(mp3|flac|m4a|aac|ogg|opus|wav|wma)\s*$/i, '');
+}
+
 /** Совсем тяжёлая норкомания :( */
 export function getAllKindsOfNames(tagArtist: string | undefined, tagTitle: string | undefined, fileName: string) {
 	const { filenameArtist, filenameTitle } = getArtistAndTitleFromFilename(fileName);
@@ -133,7 +141,7 @@ export function getAllKindsOfNames(tagArtist: string | undefined, tagTitle: stri
 	}
 	//console.log(`BEFORE fixWin1251: tagArtist=${tagArtist}, tagTitle=${tagTitle}`);
 	tagArtist = fixWin1251(tagArtist);
-	tagTitle = fixWin1251(tagTitle);
+	tagTitle = removeAudioExtension(fixWin1251(tagTitle));
 
 	// console.log(`tagArtist=${tagArtist}, tagTitle=${tagTitle}, filenameArtist=${filenameArtist}, filenameTitle=${filenameTitle}`);
 

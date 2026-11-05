@@ -1,0 +1,539 @@
+{
+	"recordedAt": "2026-11-05T10:26:43.579Z",
+	"requests": [
+		{
+			"url": "/database/search",
+			"params": {
+				"artist": "трижды три",
+				"track": "ай-ай-ай",
+				"type": "release",
+				"per_page": 3,
+				"sort": "year",
+				"sort_order": "asc"
+			},
+			"response": {
+				"pagination": {
+					"page": 1,
+					"pages": 3,
+					"per_page": 3,
+					"items": 7,
+					"urls": {
+						"last": "https://api.discogs.com/database/search?artist=%D1%82%D1%80%D0%B8%D0%B6%D0%B4%D1%8B+%D1%82%D1%80%D0%B8&track=%D0%B0%D0%B9-%D0%B0%D0%B9-%D0%B0%D0%B9&type=release&per_page=3&sort=year&sort_order=asc&page=3",
+						"next": "https://api.discogs.com/database/search?artist=%D1%82%D1%80%D0%B8%D0%B6%D0%B4%D1%8B+%D1%82%D1%80%D0%B8&track=%D0%B0%D0%B9-%D0%B0%D0%B9-%D0%B0%D0%B9&type=release&per_page=3&sort=year&sort_order=asc&page=2"
+					}
+				},
+				"results": [
+					{
+						"country": "USSR",
+						"year": "1979",
+						"format": [
+							"Vinyl",
+							"7\"",
+							"33 ⅓ RPM",
+							"EP"
+						],
+						"label": [
+							"Мелодия",
+							"Мелодия",
+							"Апрелевский Завод Грампластинок",
+							"Типография АЗГ"
+						],
+						"type": "release",
+						"genre": [
+							"Funk / Soul",
+							"Pop"
+						],
+						"style": [
+							"Disco"
+						],
+						"id": 16029378,
+						"barcode": [
+							"ГОСТ 5289-80",
+							"Цена 1 руб.",
+							"Арт. 36-3"
+						],
+						"user_data": {
+							"in_wantlist": false,
+							"in_collection": false
+						},
+						"master_id": 753177,
+						"master_url": "https://api.discogs.com/masters/753177",
+						"uri": "/release/16029378-%D0%A2%D1%80%D0%B8%D0%B6%D0%B4%D1%8B-%D0%A2%D1%80%D0%B8-%D0%A2%D1%80%D0%B8%D0%B6%D0%B4%D1%8B-%D0%A2%D1%80%D0%B8",
+						"catno": "С 62—13101-02",
+						"title": "Трижды Три - Трижды Три",
+						"thumb": "https://i.discogs.com/zmfMyW59MCNsN-NzDXUZ2CSLy420zHVA3KLrLPm9cS0/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2MDI5/Mzc4LTE2MDIxODIy/ODctNDY3MS5qcGVn.jpeg",
+						"cover_image": "https://i.discogs.com/xjym65css3sXM4zfmP0cLzs2cven_IS_fcxZdlGNiao/rs:fit/g:sm/q:90/h:592/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2MDI5/Mzc4LTE2MDIxODIy/ODctNDY3MS5qcGVn.jpeg",
+						"resource_url": "https://api.discogs.com/releases/16029378",
+						"community": {
+							"want": 11,
+							"have": 4
+						},
+						"format_quantity": 1,
+						"formats": [
+							{
+								"name": "Vinyl",
+								"qty": "1",
+								"descriptions": [
+									"7\"",
+									"33 ⅓ RPM",
+									"EP"
+								]
+							}
+						]
+					},
+					{
+						"country": "USSR",
+						"year": "1980",
+						"format": [
+							"Vinyl",
+							"7\"",
+							"33 ⅓ RPM"
+						],
+						"label": [
+							"Мелодия",
+							"Апрелевский Завод Грампластинок",
+							"Всесоюзная Студия Грамзаписи",
+							"Типография АЗГ",
+							"Мелодия"
+						],
+						"type": "release",
+						"genre": [
+							"Funk / Soul",
+							"Pop"
+						],
+						"style": [],
+						"id": 6258611,
+						"barcode": [
+							"ГОСТ 5289-73",
+							"С62-13101/4-1",
+							"С62-13102/4-1"
+						],
+						"user_data": {
+							"in_wantlist": false,
+							"in_collection": false
+						},
+						"master_id": 753177,
+						"master_url": "https://api.discogs.com/masters/753177",
+						"uri": "/release/6258611-%D0%A2%D1%80%D0%B8%D0%B6%D0%B4%D1%8B-%D0%A2%D1%80%D0%B8-%D0%A2%D1%80%D0%B8%D0%B6%D0%B4%D1%8B-%D0%A2%D1%80%D0%B8",
+						"catno": "33 С62—13101-02",
+						"title": "Трижды Три - Трижды Три",
+						"thumb": "https://i.discogs.com/VqZ5ALONP_qAOw1y0MaNQxJW7_26Qhygl23szdhndeI/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTYyNTg2/MTEtMTQxNTQ2MjA3/Ni00Njk5LmpwZWc.jpeg",
+						"cover_image": "https://i.discogs.com/xOsEpKpmiM07L_bbvJn2YP_FUpZYoURt5G99nwzyYYE/rs:fit/g:sm/q:90/h:602/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTYyNTg2/MTEtMTQxNTQ2MjA3/Ni00Njk5LmpwZWc.jpeg",
+						"resource_url": "https://api.discogs.com/releases/6258611",
+						"community": {
+							"want": 24,
+							"have": 26
+						},
+						"format_quantity": 1,
+						"formats": [
+							{
+								"name": "Vinyl",
+								"qty": "1",
+								"text": "Pink labels",
+								"descriptions": [
+									"7\"",
+									"33 ⅓ RPM"
+								]
+							}
+						]
+					},
+					{
+						"country": "USSR",
+						"year": "1980",
+						"format": [
+							"Vinyl",
+							"7\"",
+							"33 ⅓ RPM"
+						],
+						"label": [
+							"Мелодия",
+							"Ленинградский Завод Грампластинок"
+						],
+						"type": "release",
+						"genre": [
+							"Funk / Soul",
+							"Pop"
+						],
+						"style": [],
+						"id": 5338057,
+						"barcode": [
+							"ГОСТ 5289-73"
+						],
+						"user_data": {
+							"in_wantlist": false,
+							"in_collection": false
+						},
+						"master_id": 753177,
+						"master_url": "https://api.discogs.com/masters/753177",
+						"uri": "/release/5338057-%D0%A2%D1%80%D0%B8%D0%B6%D0%B4%D1%8B-%D0%A2%D1%80%D0%B8-%D0%A2%D1%80%D0%B8%D0%B6%D0%B4%D1%8B-%D0%A2%D1%80%D0%B8",
+						"catno": "С62—13101-2",
+						"title": "Трижды Три - Трижды Три",
+						"thumb": "https://i.discogs.com/kxfuhki_Eiqrsh0CYWHF0u__Fdm_EdKiaPS_1d5cYPo/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTUzMzgw/NTctMTM5MDkwNDEx/My02MDgyLmpwZWc.jpeg",
+						"cover_image": "https://i.discogs.com/l3CxxXwurqJAYnRFdv-bL87Gc-rvdQyXkOpFhVow_pk/rs:fit/g:sm/q:90/h:449/w:441/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTUzMzgw/NTctMTM5MDkwNDEx/My02MDgyLmpwZWc.jpeg",
+						"resource_url": "https://api.discogs.com/releases/5338057",
+						"community": {
+							"want": 35,
+							"have": 12
+						},
+						"format_quantity": 1,
+						"formats": [
+							{
+								"name": "Vinyl",
+								"qty": "1",
+								"descriptions": [
+									"7\"",
+									"33 ⅓ RPM"
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"url": "/releases/16029378",
+			"response": {
+				"id": 16029378,
+				"status": "Accepted",
+				"year": 1979,
+				"resource_url": "https://api.discogs.com/releases/16029378",
+				"uri": "https://www.discogs.com/release/16029378-Трижды-Три-Трижды-Три",
+				"artists": [
+					{
+						"name": "Трижды Три",
+						"anv": "",
+						"join": "",
+						"role": "",
+						"tracks": "",
+						"id": 3662389,
+						"resource_url": "https://api.discogs.com/artists/3662389",
+						"thumbnail_url": "https://i.discogs.com/lO6fD8ClYyhN_WzrQD2PhVdZ1q-YC3UtNDWonj7AEws/rs:fit/g:sm/q:90/h:535/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTM2NjIz/ODktMTQyMTYzNzE4/NS0xOTY2LmpwZWc.jpeg"
+					}
+				],
+				"artists_sort": "Трижды Три",
+				"labels": [
+					{
+						"name": "Мелодия",
+						"catno": "С 62—13101-02",
+						"entity_type": "1",
+						"entity_type_name": "Label",
+						"id": 15486,
+						"resource_url": "https://api.discogs.com/labels/15486",
+						"thumbnail_url": "https://i.discogs.com/A_2Y754SUZfjnXAKJuXetWlnjvvnutYw-W7GEQbNzdI/rs:fit/g:sm/q:90/h:460/w:539/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTE1NDg2/LTE2ODcwNzM3MzUt/NDQyMC5qcGVn.jpeg"
+					}
+				],
+				"series": [],
+				"companies": [
+					{
+						"name": "Мелодия",
+						"catno": "",
+						"entity_type": "14",
+						"entity_type_name": "Copyright (c)",
+						"id": 15486,
+						"resource_url": "https://api.discogs.com/labels/15486",
+						"thumbnail_url": "https://i.discogs.com/A_2Y754SUZfjnXAKJuXetWlnjvvnutYw-W7GEQbNzdI/rs:fit/g:sm/q:90/h:460/w:539/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTE1NDg2/LTE2ODcwNzM3MzUt/NDQyMC5qcGVn.jpeg"
+					},
+					{
+						"name": "Апрелевский Завод Грампластинок",
+						"catno": "",
+						"entity_type": "17",
+						"entity_type_name": "Pressed By",
+						"id": 89275,
+						"resource_url": "https://api.discogs.com/labels/89275",
+						"thumbnail_url": "https://i.discogs.com/6SyTSQB9BOnzf4GjfQ01dUf0a9a8G5I9MATmPWgPEyM/rs:fit/g:sm/q:90/h:373/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9MLTg5Mjc1/LTE1ODc1NDc2NDIt/ODgzMi5qcGVn.jpeg"
+					},
+					{
+						"name": "Типография АЗГ",
+						"catno": "",
+						"entity_type": "19",
+						"entity_type_name": "Printed By",
+						"id": 271313,
+						"resource_url": "https://api.discogs.com/labels/271313"
+					}
+				],
+				"formats": [
+					{
+						"name": "Vinyl",
+						"qty": "1",
+						"descriptions": [
+							"7\"",
+							"33 ⅓ RPM",
+							"EP"
+						]
+					}
+				],
+				"data_quality": "Needs Vote",
+				"community": {
+					"have": 4,
+					"want": 11,
+					"rating": {
+						"count": 0,
+						"average": 0
+					},
+					"submitter": {
+						"username": "oreivis",
+						"resource_url": "https://api.discogs.com/users/oreivis"
+					},
+					"contributors": [
+						{
+							"username": "oreivis",
+							"resource_url": "https://api.discogs.com/users/oreivis"
+						},
+						{
+							"username": "Alendr",
+							"resource_url": "https://api.discogs.com/users/Alendr"
+						},
+						{
+							"username": "Diaphonia",
+							"resource_url": "https://api.discogs.com/users/Diaphonia"
+						}
+					],
+					"data_quality": "Needs Vote",
+					"status": "Accepted"
+				},
+				"format_quantity": 1,
+				"date_added": "2020-10-08T08:29:24-07:00",
+				"date_changed": "2024-06-06T10:26:11-07:00",
+				"num_for_sale": 0,
+				"lowest_price": null,
+				"master_id": 753177,
+				"master_url": "https://api.discogs.com/masters/753177",
+				"title": "Трижды Три",
+				"country": "USSR",
+				"released": "1979",
+				"notes": "© «Мелодия», 1979\nЗак. 11—О—4220",
+				"released_formatted": "1979",
+				"identifiers": [
+					{
+						"type": "Other",
+						"value": "ГОСТ 5289-80",
+						"description": "State standard"
+					},
+					{
+						"type": "Other",
+						"value": "Цена 1 руб.",
+						"description": "Price on sleeve"
+					},
+					{
+						"type": "Other",
+						"value": "Арт. 36-3",
+						"description": "Article"
+					}
+				],
+				"videos": [
+					{
+						"uri": "https://www.youtube.com/watch?v=rJ3p2LpdmC8",
+						"title": "Three Times Three / Трижды Три – Без Тебя (Disco, Russia USSR, 1980)",
+						"description": "Трижды Три – Трижды Три (Мелодия – 33 С62—13101)\nAudio transferred from the original vinyl EP on Melodiya label.\nhttps://www.discogs.com/master/view/753177",
+						"duration": 186,
+						"embed": true
+					},
+					{
+						"uri": "https://www.youtube.com/watch?v=MKOYEes0Psg",
+						"title": "Вокальный квартет \"Трижды три\" - Ай-яй-яй (audio restoration)",
+						"description": "© \"Мелодия\", 1980",
+						"duration": 152,
+						"embed": true
+					},
+					{
+						"uri": "https://www.youtube.com/watch?v=IK3pSDpfaRA",
+						"title": "Фламинго",
+						"description": "Provided to YouTube by National Digital Aggregator LLC\n\nФламинго · Трижды три\n\nЛетняя Мелодия\n\n℗ 2020 АО \"Фирма Мелодия\"\n\nReleased on: 2016-06-03\n\nAuto-generated by YouTube.",
+						"duration": 216,
+						"embed": true
+					},
+					{
+						"uri": "https://www.youtube.com/watch?v=bU3HeDSYttI",
+						"title": "Поэты",
+						"description": "Provided to YouTube by Danmark Music Group\n\nПоэты · ВИА Трижды три\n\nАй-ай-ай\n\n℗ ВИА Трижды три\n\nReleased on: 2017-01-14\n\nLyricist: Семен Каминский\nComposer: Теодор Ефимов\n\nAuto-generated by Y",
+						"duration": 173,
+						"embed": true
+					},
+					{
+						"uri": "https://www.youtube.com/watch?v=0P3_id0Tw74",
+						"title": "Винил. Вокальная группа \"Трижды три\". 1979",
+						"description": "Поддержать канал:\nСбербанк 5228 6005 6306 6390  \nномер телефона 8-952-146-33-09 Евгений\nQIWI кошелек  https://qiwi.com/n/EUGENESTAFEEV\nЯндекс. Деньги https://yoomoney.ru/to/410014466241145\n\nС6",
+						"duration": 801,
+						"embed": true
+					},
+					{
+						"uri": "https://www.youtube.com/watch?v=UymVWCZWVjY",
+						"title": "Вокальная группа Трижды Три Поэты",
+						"description": "музыка Теодор Ефимов, стихи Семен Каминский, вокал Валентина Игнатьева. Ансамбль Трижды три организовали участники ВИА Лада Евгений Кузне",
+						"duration": 196,
+						"embed": true
+					}
+				],
+				"genres": [
+					"Funk / Soul",
+					"Pop"
+				],
+				"styles": [
+					"Disco"
+				],
+				"tracklist": [
+					{
+						"position": "A1",
+						"type_": "track",
+						"title": "Ай-ай-ай",
+						"extraartists": [
+							{
+								"name": "Семён Каминский",
+								"anv": "",
+								"join": "",
+								"role": "Lyrics By",
+								"tracks": "",
+								"id": 1492942,
+								"resource_url": "https://api.discogs.com/artists/1492942"
+							},
+							{
+								"name": "Теодор Ефимов",
+								"anv": "",
+								"join": "",
+								"role": "Music By",
+								"tracks": "",
+								"id": 819242,
+								"resource_url": "https://api.discogs.com/artists/819242"
+							}
+						],
+						"duration": "2:28"
+					},
+					{
+						"position": "A2",
+						"type_": "track",
+						"title": "Фламинго",
+						"extraartists": [
+							{
+								"name": "Олександр Олесь",
+								"anv": "",
+								"join": "",
+								"role": "Lyrics By",
+								"tracks": "",
+								"id": 1014790,
+								"resource_url": "https://api.discogs.com/artists/1014790"
+							},
+							{
+								"name": "М. Нашельский",
+								"anv": "",
+								"join": "",
+								"role": "Music By",
+								"tracks": "",
+								"id": 3662386,
+								"resource_url": "https://api.discogs.com/artists/3662386"
+							},
+							{
+								"name": "Мария Комиссарова",
+								"anv": "М. Комиссарова",
+								"join": "",
+								"role": "Translated By",
+								"tracks": "",
+								"id": 6654008,
+								"resource_url": "https://api.discogs.com/artists/6654008"
+							}
+						],
+						"duration": "3:34"
+					},
+					{
+						"position": "B1",
+						"type_": "track",
+						"title": "Без Тебя",
+						"extraartists": [
+							{
+								"name": "Исхак Машбаш",
+								"anv": "",
+								"join": "",
+								"role": "Lyrics By",
+								"tracks": "",
+								"id": 2780695,
+								"resource_url": "https://api.discogs.com/artists/2780695"
+							},
+							{
+								"name": "Валерий Лозовой",
+								"anv": "",
+								"join": "",
+								"role": "Music By",
+								"tracks": "",
+								"id": 2391514,
+								"resource_url": "https://api.discogs.com/artists/2391514"
+							},
+							{
+								"name": "Валентина Творогова",
+								"anv": "",
+								"join": "",
+								"role": "Translated By",
+								"tracks": "",
+								"id": 2780694,
+								"resource_url": "https://api.discogs.com/artists/2780694"
+							}
+						],
+						"duration": "3:06"
+					},
+					{
+						"position": "B2",
+						"type_": "track",
+						"title": "Поэты",
+						"extraartists": [
+							{
+								"name": "Семён Каминский",
+								"anv": "",
+								"join": "",
+								"role": "Lyrics By",
+								"tracks": "",
+								"id": 1492942,
+								"resource_url": "https://api.discogs.com/artists/1492942"
+							},
+							{
+								"name": "Теодор Ефимов",
+								"anv": "",
+								"join": "",
+								"role": "Music By",
+								"tracks": "",
+								"id": 819242,
+								"resource_url": "https://api.discogs.com/artists/819242"
+							}
+						],
+						"duration": "3:48"
+					}
+				],
+				"images": [
+					{
+						"type": "primary",
+						"uri": "https://i.discogs.com/xjym65css3sXM4zfmP0cLzs2cven_IS_fcxZdlGNiao/rs:fit/g:sm/q:90/h:592/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2MDI5/Mzc4LTE2MDIxODIy/ODctNDY3MS5qcGVn.jpeg",
+						"resource_url": "https://i.discogs.com/xjym65css3sXM4zfmP0cLzs2cven_IS_fcxZdlGNiao/rs:fit/g:sm/q:90/h:592/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2MDI5/Mzc4LTE2MDIxODIy/ODctNDY3MS5qcGVn.jpeg",
+						"uri150": "https://i.discogs.com/zmfMyW59MCNsN-NzDXUZ2CSLy420zHVA3KLrLPm9cS0/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2MDI5/Mzc4LTE2MDIxODIy/ODctNDY3MS5qcGVn.jpeg",
+						"width": 600,
+						"height": 592
+					},
+					{
+						"type": "secondary",
+						"uri": "https://i.discogs.com/79KzVopwva_piWvBSlEHVnnOdCzvXEF7MzNJWoppDxo/rs:fit/g:sm/q:90/h:600/w:597/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2MDI5/Mzc4LTE2MTc5MTE2/MzMtNTUzNS5qcGVn.jpeg",
+						"resource_url": "https://i.discogs.com/79KzVopwva_piWvBSlEHVnnOdCzvXEF7MzNJWoppDxo/rs:fit/g:sm/q:90/h:600/w:597/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2MDI5/Mzc4LTE2MTc5MTE2/MzMtNTUzNS5qcGVn.jpeg",
+						"uri150": "https://i.discogs.com/PJ7l8MV7ZbdReSarYcsj5Wd55BNHZghHpRZTdLzJC6M/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2MDI5/Mzc4LTE2MTc5MTE2/MzMtNTUzNS5qcGVn.jpeg",
+						"width": 597,
+						"height": 600
+					},
+					{
+						"type": "secondary",
+						"uri": "https://i.discogs.com/LgoAKbaru3-d11oMawUKjDm7cFRROPYN5vAAc0MTsT8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2MDI5/Mzc4LTE3MTc2OTQ3/MzgtMzI1Ni5qcGVn.jpeg",
+						"resource_url": "https://i.discogs.com/LgoAKbaru3-d11oMawUKjDm7cFRROPYN5vAAc0MTsT8/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2MDI5/Mzc4LTE3MTc2OTQ3/MzgtMzI1Ni5qcGVn.jpeg",
+						"uri150": "https://i.discogs.com/tHL4sXQTg3-2QSNbbuAlGGLpKPGuePqHCq02kM1uJ-I/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2MDI5/Mzc4LTE3MTc2OTQ3/MzgtMzI1Ni5qcGVn.jpeg",
+						"width": 600,
+						"height": 600
+					},
+					{
+						"type": "secondary",
+						"uri": "https://i.discogs.com/yB59hPDQvOkCl_B-tCngUsRkYCzGhSojn4vyTVVIN5c/rs:fit/g:sm/q:90/h:600/w:592/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2MDI5/Mzc4LTE2MTc5MTE2/MzMtMjIwMy5qcGVn.jpeg",
+						"resource_url": "https://i.discogs.com/yB59hPDQvOkCl_B-tCngUsRkYCzGhSojn4vyTVVIN5c/rs:fit/g:sm/q:90/h:600/w:592/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2MDI5/Mzc4LTE2MTc5MTE2/MzMtMjIwMy5qcGVn.jpeg",
+						"uri150": "https://i.discogs.com/VE6XqpsD2cMw28cCkCO0HKQz0KOmW468L41ScJ0mg2w/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2MDI5/Mzc4LTE2MTc5MTE2/MzMtMjIwMy5qcGVn.jpeg",
+						"width": 592,
+						"height": 600
+					}
+				],
+				"thumb": "https://i.discogs.com/zmfMyW59MCNsN-NzDXUZ2CSLy420zHVA3KLrLPm9cS0/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2MDI5/Mzc4LTE2MDIxODIy/ODctNDY3MS5qcGVn.jpeg",
+				"estimated_weight": 230,
+				"blocked_from_sale": false,
+				"is_offensive": false
+			}
+		}
+	]
+}

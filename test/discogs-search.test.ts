@@ -59,7 +59,11 @@ describe('getDataFromDiscogs on recorded Discogs responses', () => {
 				[],
 				`Search made requests missing from the fixture, run: npm run record-fixtures -- ${searchCase.name}`,
 			);
-			assert.equal(result?.discogsReleaseData.id, searchCase.expectedReleaseId, `Search log:\n${logs.join('\n')}`);
+			const searchLog = `Search log:\n${logs.join('\n')}`;
+			assert.equal(result?.discogsReleaseData.id, searchCase.expectedReleaseId, searchLog);
+			if (searchCase.expectedStage) {
+				assert.equal(result?.taggerStage, searchCase.expectedStage, searchLog);
+			}
 		});
 	}
 });

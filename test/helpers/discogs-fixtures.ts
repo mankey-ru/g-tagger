@@ -15,6 +15,8 @@ export type DiscogsSearchCase = {
 	/** stub mp3 made by scripts/make-stub-mp3.ts, relative to repo root */
 	mp3: string;
 	expectedReleaseId: number;
+	/** search stage that must find it, e.g. "1.0"; checks that earlier stages do not fail for a wrong reason */
+	expectedStage?: string;
 	/** known bug reference: the test runs but its failure does not fail the suite */
 	todo?: string;
 };
@@ -25,6 +27,15 @@ export const discogsSearchCases: DiscogsSearchCase[] = [
 		name: 'yo-mixed-title',
 		mp3: 'test/fixtures/mp3/Элджей - Ребёнок рожденный сиять.mp3',
 		expectedReleaseId: 15726928,
+		expectedStage: '5.0',
+	},
+	{
+		// Title tag ends with the file extension: "АЙ-АЙ-АЙ (1979).mp3". Without the fix the tag stages
+		// search "ай-ай-ай .mp3" and only the filename stage 2.1 finds the release
+		name: 'extension-in-title',
+		mp3: 'test/fixtures/mp3/ТРИЖДЫ ТРИ - АЙ-АЙ-АЙ (1979).mp3',
+		expectedReleaseId: 16029378,
+		expectedStage: '1.0',
 	},
 ];
 
