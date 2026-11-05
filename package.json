@@ -10,9 +10,12 @@
     "dev-test": "npm run dev -- test-tracks --force",
     "test": "tsx --test \"test/**/*.test.ts\"",
     "test:watch": "tsx --test --watch \"test/**/*.test.ts\"",
+    "record-fixtures": "tsx scripts/record-discogs-fixtures.ts",
+    "make-stub-mp3": "tsx scripts/make-stub-mp3.ts",
     "copy-notfound": "tsx src/copy-notfound.ts",
     "watch": "tsx watch src/index.ts",
-    "build": "tsc"
+    "build": "tsc",
+    "typecheck": "tsc -p tsconfig.typecheck.json"
   },
   "type": "module",
   "author": "",

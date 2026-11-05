@@ -27,7 +27,7 @@ const packageJson = JSON.parse(fs.readFileSync(path.join(projectRoot, 'package.j
 };
 export const { name: appName, version: appVersion, description: appDescription } = packageJson;
 
-export const trPad = '  ';
+export { trPad } from './constants.js';
 
 export async function createWriteStreamWithDirs(filePath: string, options = {}): Promise<WriteStream> {
 	const dir = path.dirname(filePath);

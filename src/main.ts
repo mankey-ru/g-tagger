@@ -1,10 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import ID3 from 'node-id3';
-import axios, { AxiosResponse } from 'axios';
+import axios from 'axios';
 import { discogsUserToken, appVersion, trPad } from './common.js';
 import { log, notFoundLogger, logStart, logEnd } from './logging.js';
 import { getAllKindsOfNames, fixWin1251 } from './string-utils.js';
+import { getDataFromDiscogs as searchDiscogs, type DiscogsSearchDeps } from './discogs-search.js';
 
 export async function mainFunc(musDir: string, cliOptions: GtaggerCliOptions): Promise<void> {
 	await logStart();
@@ -23,6 +24,14 @@ export async function mainFunc(musDir: string, cliOptions: GtaggerCliOptions): P
 		},
 		timeout: 10000,
 	});
+	const discogsSearchDeps: DiscogsSearchDeps = {
+		client: discogsRequest,
+		log,
+		requestDelayMs: discogsRequestDelay,
+		genreDelimiter,
+	};
+	const getDataFromDiscogs = (...args: [string | undefined, string | undefined, string]) =>
+		searchDiscogs(discogsSearchDeps, ...args);
 	// ---------------------------------------------------------------------
 	// Погнали!
 	// Всё ниже - функции
@@ -97,275 +106,6 @@ export async function mainFunc(musDir: string, cliOptions: GtaggerCliOptions): P
 		} finally {
 			await logEnd();
 			await notFoundLogger.close();
-		}
-	}
-
-	async function getDataFromDiscogs(
-		tagArtist: string | undefined,
-		tagTitle: string | undefined,
-		fileName: string,
-	): Promise<GetDataFromDiscogsResult | null> {
-		const allKindsOfNames = getAllKindsOfNames(tagArtist, tagTitle, fileName);
-		const {
-			fixedTagArtist,
-			fixedTagTitle,
-			filenameArtist,
-			filenameTitle,
-			normalizedArtist,
-			normalizedTitle,
-			normalizedTitleCut1,
-			normalizedTitleCut2,
-			normalizedFilenameArtist,
-			normalizedFilenameTitle,
-			normalizedFilenameTitleCut,
-		} = allKindsOfNames;
-
-		try {
-			// Be nice to Discogs API
-			// throw new Error('111');
-			console.log(`----------> Ждём ${discogsRequestDelay}мс перед следующим запросом...`);
-			await new Promise((resolve) => setTimeout(resolve, discogsRequestDelay));
-
-			let stage = '0.0';
-			if (!tagArtist || !tagTitle) {
-				logStage(
-					`Теги артиста и/или тайтла не заданы. Берём "теги"из имени файла («${filenameArtist}»/«${filenameTitle}»)`,
-				);
-			}
-
-			const paramsConst = {
-				type: 'release',
-				per_page: 3,
-				sort: 'year',
-				sort_order: 'asc',
-			};
-
-			let searchResponse;
-			stage = '1.0';
-			// Пробуем искать целиком
-			{
-				const newParams = {
-					artist: normalizedArtist,
-					track: normalizedTitle,
-				};
-				logStage(`Ищем из тегов артист + тайтл`, formatParams(newParams));
-				searchResponse = await discogsRequest.get('/database/search', {
-					params: {
-						...newParams,
-						...paramsConst,
-					},
-				});
-			}
-
-			// Затем, если пусто, обрезаем скобки
-			if (!searchResponse.data?.results?.length) {
-				stage = '1.1';
-				if (normalizedTitleCut1 !== normalizedTitle) {
-					const newParams = {
-						artist: normalizedArtist,
-						track: normalizedTitleCut1,
-					};
-					logStage(`ищем из тегов артист + тайтлОбрез1`, formatParams(newParams));
-					searchResponse = await discogsRequest.get('/database/search', {
-						params: {
-							...newParams,
-							...paramsConst,
-						},
-					});
-				} else {
-					logStage(`✗ НЕ ищем из тегов артист + тайтлОбрез1, т.к. тайтлОбрез совпадает c тайтл`);
-				}
-			}
-
-			// Затем, если пусто, обрезаем последнюю часть названия
-			if (!searchResponse.data?.results?.length) {
-				stage = '1.2';
-
-				if (normalizedTitleCut2 !== normalizedTitleCut1) {
-					const newParams = {
-						artist: normalizedArtist,
-						track: normalizedTitleCut2,
-					};
-					logStage(`ищем из тегов артист + тайтлОбрез2`, formatParams(newParams));
-					searchResponse = await discogsRequest.get('/database/search', {
-						params: {
-							...newParams,
-							...paramsConst,
-						},
-					});
-				} else {
-					logStage(`✗ НЕ ищем из тегов артист + тайтлОбрез2, т.к. тайтлОбрез2 совпадает с тайтлОбрез1`);
-				}
-			}
-
-			const infoInFilenameIsOtherThanInTags =
-				normalizedFilenameArtist !== normalizedArtist || normalizedFilenameTitle !== normalizedTitle;
-
-			// да, такое странное условие
-			if (!searchResponse.data?.results?.length) {
-				if (infoInFilenameIsOtherThanInTags) {
-					if (!searchResponse.data?.results?.length) {
-						stage = '2.1';
-						const newParams = {
-							artist: normalizedFilenameArtist,
-							track: normalizedFilenameTitle,
-						};
-						logStage(`ищем из имени файла артист + тайтл`, formatParams(newParams));
-						searchResponse = await discogsRequest.get('/database/search', {
-							params: {
-								...newParams,
-								...paramsConst,
-							},
-						});
-					}
-					if (!searchResponse.data?.results?.length) {
-						stage = '2.2';
-						if (normalizedFilenameTitle !== normalizedFilenameTitleCut) {
-							const newParams = {
-								artist: normalizedFilenameArtist,
-								track: normalizedFilenameTitleCut,
-							};
-							logStage(`ищем из имени файла артист + тайтлОбрез`, formatParams(newParams));
-							searchResponse = await discogsRequest.get('/database/search', {
-								params: {
-									...newParams,
-									...paramsConst,
-								},
-							});
-						} else {
-							logStage(`✗ НЕ ищем из имени файла артист + тайтлОбрез, т.к. тайтлОбрез совпадает`);
-						}
-					}
-				} else {
-					stage = '2.*';
-					logStage(`✗ НЕ ищем из имени файла, т.к. значения в тегах и в имени файла совпадают`);
-				}
-			}
-
-			if (!searchResponse.data?.results?.length) {
-				stage = '3.0';
-				const newParams = {
-					q: `${normalizedArtist} - ${normalizedTitle}`,
-				};
-				logStage(`НЕСТРОГО ищем из тегов`, formatParams(newParams));
-				searchResponse = await discogsRequest.get('/database/search', {
-					params: {
-						...newParams,
-						type: 'release',
-						per_page: 3,
-						// ...paramsConst, - здесь это вредно, т.к. можно найти левый трек
-					},
-				});
-			}
-
-			// да, такое странное условие
-			if (!searchResponse.data?.results?.length) {
-				if (infoInFilenameIsOtherThanInTags) {
-					if (!searchResponse.data?.results?.length) {
-						stage = '4.1';
-						const newParams = {
-							q: `${normalizedFilenameArtist} - ${normalizedFilenameTitle}`,
-						};
-						logStage(`НЕСТРОГО ищем из имени файла артист + тайтл`, formatParams(newParams));
-						searchResponse = await discogsRequest.get('/database/search', {
-							params: {
-								...newParams,
-								...paramsConst,
-							},
-						});
-					}
-					if (!searchResponse.data?.results?.length) {
-						stage = '4.2';
-						if (normalizedFilenameTitle !== normalizedFilenameTitleCut) {
-							const newParams = {
-								q: `${normalizedFilenameArtist} - ${normalizedFilenameTitleCut}`,
-							};
-							logStage(`НЕСТРОГО ищем из имени файла артист + тайтлОбрез`, formatParams(newParams));
-							searchResponse = await discogsRequest.get('/database/search', {
-								params: {
-									...newParams,
-									...paramsConst,
-								},
-							});
-						} else {
-							logStage(
-								`✗ НЕ ищем НЕСТРОГО из имени файла артист + тайтлОбрез, т.к. тайтлОбрез совпадает`,
-							);
-						}
-					}
-				} else {
-					stage = '4.*';
-					logStage(`✗ НЕ ищем НЕСТРОГО из имени файла, т.к. значения в тегах и в имени файла совпадают`);
-				}
-			}
-
-			// TODO искать вообще по qValue отдельно по имени артиста и по треку, например Zolotoy Everyday - Золотой Эвридей. Если результатов немного, брать их. Учитывать длину имени трека и артиста
-
-			if (!searchResponse.data?.results?.length) {
-				log(`${trPad}✗ Релиз не найден!`);
-				return null;
-			}
-
-			// Search through results to find matching track
-			for (const releaseData of searchResponse.data.results) {
-				try {
-					const releaseLink = `https://www.discogs.com/release/${releaseData.id}`;
-					log(`${trPad}${trPad}✓ Релиз найден: «${releaseData.title}» ${releaseLink}`);
-					const releaseResponse = await discogsRequest.get(`/releases/${releaseData.id}`);
-					const release = releaseResponse.data;
-
-					// Check tracklist for matching title
-					if (release.tracklist) {
-						const matchingTrack = release.tracklist.find((track: any) => {
-							const trackTitle = track.title.toLowerCase().trim();
-							return trackTitle.includes(normalizedTitle) || normalizedTitle.includes(trackTitle);
-						});
-
-						if (matchingTrack) {
-							log(`${trPad}${trPad}✓ Трек найден: «${matchingTrack.title}»`);
-						} else {
-							log(
-								`${trPad}${trPad}Трек НЕ найден в релизе ${releaseData.id}, берём теги релиза не глядя. Искали название трека «${normalizedTitle}»`,
-							);
-						}
-						let genresStr =
-							// Заменяю длинное слово Electronic на короткое, потому что оно почти везде.
-							release?.genres
-								?.map?.((ge: string) => (ge.toLowerCase() === 'electronic' ? 'El.' : ge))
-								?.join(', ') || '';
-						const stylesStr = release?.styles?.join(', ') || '';
-						const genreStyle = [genresStr, stylesStr].filter(Boolean).join(` ${genreDelimiter} `);
-						return { genreStyle, discogsReleaseData: release, taggerStage: stage };
-					}
-				} catch (e) {
-					log(`${trPad}Error checking release ${releaseData.id}: ${(e as Error).message}`);
-				}
-			}
-
-			log(`${trPad}Трек не найден ни в одном релизе`);
-			return null;
-
-			function logStage(...args: any[]) {
-				if (args.length === 2) {
-					log(`${trPad}[${stage}]`, args[0].padEnd(60), args[1]);
-				} else {
-					log(`${trPad}[${stage}]`, ...args);
-				}
-			}
-		} catch (error) {
-			const errorFileArg = `${fileName} (tagArtist: ${tagArtist}, tagTitle: ${tagTitle})`;
-			if (axios.isAxiosError(error)) {
-				log(
-					`${trPad}Discogs API responded error for ${errorFileArg}: ${error.response?.status} - ${error.response?.data.message} (discogsRequestDelay: ${discogsRequestDelay}ms)`,
-				);
-			} else {
-				log(
-					`${trPad}getDataFromDiscogs error for ${errorFileArg}: ${(error as Error).message}.\n${
-						(error as Error).stack
-					}`,
-				);
-			}
-			return null;
 		}
 	}
 
@@ -542,10 +282,4 @@ function readGtaggerMarker(tags: Record<string, any>): Partial<GtaggerMarker> | 
 	} catch {
 		return undefined;
 	}
-}
-
-function formatParams(params: Record<string, unknown>): string {
-	return Object.entries(params)
-		.map(([key, value]) => `${key}: «${value}»`)
-		.join(', ');
 }

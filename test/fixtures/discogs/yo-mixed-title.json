@@ -1,0 +1,44 @@
+{
+	"recordedAt": "2026-11-05T00:36:22.411Z",
+	"requests": [
+		{
+			"url": "/database/search",
+			"params": {
+				"artist": "элджей",
+				"track": "ребёнок рожденный сиять",
+				"type": "release",
+				"per_page": 3,
+				"sort": "year",
+				"sort_order": "asc"
+			},
+			"response": {
+				"pagination": {
+					"page": 1,
+					"pages": 1,
+					"per_page": 3,
+					"items": 0,
+					"urls": {}
+				},
+				"results": []
+			}
+		},
+		{
+			"url": "/database/search",
+			"params": {
+				"q": "элджей - ребёнок рожденный сиять",
+				"type": "release",
+				"per_page": 3
+			},
+			"response": {
+				"pagination": {
+					"page": 1,
+					"pages": 1,
+					"per_page": 3,
+					"items": 0,
+					"urls": {}
+				},
+				"results": []
+			}
+		}
+	]
+}

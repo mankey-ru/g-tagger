@@ -41,3 +41,10 @@ Notes:
   (`npm start`, `npm run dev -- --force`). Test tracks live in `test-tracks/` (git-ignored): `npm run start-test`, `npm run dev-test`
 - Rename `.env_example` to `.env`
 - Enjoy
+
+## Tests
+- `npm test` - offline: unit tests, Discogs search replayed from `test/fixtures/discogs/*.json`,
+  stub mp3 files in `test/fixtures/mp3/` (text tags and duration, no real audio)
+- `npm run typecheck` - types of `src/`, `test/` and `scripts/`
+- `npm run record-fixtures [-- <case>]` - re-record Discogs responses after changing search logic (needs `.env`)
+- `npm run make-stub-mp3 -- <real.mp3> <out.mp3>` - make a stub mp3 fixture from a real track
