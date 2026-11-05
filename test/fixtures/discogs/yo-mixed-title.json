@@ -1,5 +1,5 @@
 {
-	"recordedAt": "2026-11-05T00:36:22.411Z",
+	"recordedAt": "2026-11-05T10:15:24.744Z",
 	"requests": [
 		{
 			"url": "/database/search",
@@ -38,6 +38,354 @@
 					"urls": {}
 				},
 				"results": []
+			}
+		},
+		{
+			"url": "/database/search",
+			"params": {
+				"artist": "элджей",
+				"track": "сиять",
+				"type": "release",
+				"per_page": 3,
+				"sort": "year",
+				"sort_order": "asc"
+			},
+			"response": {
+				"pagination": {
+					"page": 1,
+					"pages": 1,
+					"per_page": 3,
+					"items": 1,
+					"urls": {}
+				},
+				"results": [
+					{
+						"country": "Russia",
+						"year": "2018",
+						"format": [
+							"File",
+							"AAC",
+							"Album"
+						],
+						"label": [
+							"ООО \"Universal Music\"",
+							"ZBV"
+						],
+						"type": "release",
+						"genre": [
+							"Hip Hop",
+							"Pop"
+						],
+						"style": [
+							"Pop Rap"
+						],
+						"id": 15726928,
+						"barcode": [],
+						"user_data": {
+							"in_wantlist": false,
+							"in_collection": false
+						},
+						"master_id": 0,
+						"master_url": null,
+						"uri": "/release/15726928-%D0%AD%D0%BB%D0%B4%D0%B6%D0%B5%D0%B9-Sayonara-Boy-X",
+						"catno": "none",
+						"title": "Элджей - Sayonara Boy X",
+						"thumb": "https://i.discogs.com/xNpgHikbEDx4-PY7phQRdUCIkAysX35eYfQwLg6ZrcU/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1NzI2/OTI4LTE1OTY2NjAx/NTQtNzI0Ni5qcGVn.jpeg",
+						"cover_image": "https://i.discogs.com/WugwIyFH0edQV9ExSoR2FcUk7gR6cofS_rLc-4Ol4JE/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1NzI2/OTI4LTE1OTY2NjAx/NTQtNzI0Ni5qcGVn.jpeg",
+						"resource_url": "https://api.discogs.com/releases/15726928",
+						"community": {
+							"want": 0,
+							"have": 0
+						},
+						"format_quantity": 0,
+						"formats": [
+							{
+								"name": "File",
+								"qty": "9",
+								"text": "VBR",
+								"descriptions": [
+									"AAC",
+									"Album"
+								]
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"url": "/releases/15726928",
+			"response": {
+				"id": 15726928,
+				"status": "Accepted",
+				"year": 2018,
+				"resource_url": "https://api.discogs.com/releases/15726928",
+				"uri": "https://www.discogs.com/release/15726928-Элджей-Sayonara-Boy-X",
+				"artists": [
+					{
+						"name": "Элджей",
+						"anv": "",
+						"join": "",
+						"role": "",
+						"tracks": "",
+						"id": 3871302,
+						"resource_url": "https://api.discogs.com/artists/3871302",
+						"thumbnail_url": "https://i.discogs.com/chU_cXAW9FplfuwavPVzjqC-JbWrTA1q1Isf31MIrqI/rs:fit/g:sm/q:90/h:399/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTM4NzEz/MDItMTUxMjUwMjc4/MC02OTc1LmpwZWc.jpeg"
+					}
+				],
+				"artists_sort": "Элджей",
+				"labels": [
+					{
+						"name": "ООО \"Universal Music\"",
+						"catno": "none",
+						"entity_type": "1",
+						"entity_type_name": "Label",
+						"id": 727461,
+						"resource_url": "https://api.discogs.com/labels/727461"
+					}
+				],
+				"series": [],
+				"companies": [
+					{
+						"name": "ZBV",
+						"catno": "none",
+						"entity_type": "6",
+						"entity_type_name": "Licensed From",
+						"id": 1207922,
+						"resource_url": "https://api.discogs.com/labels/1207922"
+					}
+				],
+				"formats": [
+					{
+						"name": "File",
+						"qty": "9",
+						"descriptions": [
+							"AAC",
+							"Album"
+						],
+						"text": "VBR"
+					}
+				],
+				"data_quality": "Needs Vote",
+				"community": {
+					"have": 0,
+					"want": 0,
+					"rating": {
+						"count": 1,
+						"average": 2
+					},
+					"submitter": {
+						"username": "Ramchi",
+						"resource_url": "https://api.discogs.com/users/Ramchi"
+					},
+					"contributors": [
+						{
+							"username": "Ramchi",
+							"resource_url": "https://api.discogs.com/users/Ramchi"
+						},
+						{
+							"username": "hexagonian",
+							"resource_url": "https://api.discogs.com/users/hexagonian"
+						}
+					],
+					"data_quality": "Needs Vote",
+					"status": "Accepted"
+				},
+				"format_quantity": 9,
+				"date_added": "2020-08-05T13:42:33-07:00",
+				"date_changed": "2022-07-09T12:51:01-07:00",
+				"num_for_sale": 0,
+				"lowest_price": null,
+				"title": "Sayonara Boy X",
+				"country": "Russia",
+				"released": "2018-03-27",
+				"released_formatted": "27 Mar 2018",
+				"identifiers": [],
+				"videos": [
+					{
+						"uri": "https://www.youtube.com/watch?v=0aw0M5CBqT8",
+						"title": "Элджей - Минимал",
+						"description": "Directed & Written:\nMax Shishkin\n\nНовый альбом «Sayonara Boy Opal»\n\nListen on: https://sayonaraboy.lnk.to/OPAL\n\nСингл «Минимал»\n\nListen on Apple Music: http://apple.co/2pIVsSx \nListen on Boom: http://vk.cc/7SrNZs\n\nSupport Black ",
+						"duration": 217,
+						"embed": true
+					}
+				],
+				"genres": [
+					"Hip Hop",
+					"Pop"
+				],
+				"styles": [
+					"Pop Rap"
+				],
+				"tracklist": [
+					{
+						"position": "1",
+						"type_": "track",
+						"title": "Secret Chat",
+						"extraartists": [
+							{
+								"name": "Ploty",
+								"anv": "",
+								"join": "",
+								"role": "Producer",
+								"tracks": "",
+								"id": 5163594,
+								"resource_url": "https://api.discogs.com/artists/5163594"
+							}
+						],
+						"duration": "2:50"
+					},
+					{
+						"position": "2",
+						"type_": "track",
+						"title": "Suzuki",
+						"extraartists": [
+							{
+								"name": "Ploty",
+								"anv": "",
+								"join": "",
+								"role": "Producer",
+								"tracks": "",
+								"id": 5163594,
+								"resource_url": "https://api.discogs.com/artists/5163594"
+							}
+						],
+						"duration": "3:05"
+					},
+					{
+						"position": "3",
+						"type_": "track",
+						"title": "ZEF 2.0",
+						"extraartists": [
+							{
+								"name": "BLVCKTVPE",
+								"anv": "",
+								"join": "",
+								"role": "Producer",
+								"tracks": "",
+								"id": 8040165,
+								"resource_url": "https://api.discogs.com/artists/8040165"
+							}
+						],
+						"duration": "2:44"
+					},
+					{
+						"position": "4",
+						"type_": "track",
+						"title": "LEGO",
+						"extraartists": [
+							{
+								"name": "Muzza (3)",
+								"anv": "",
+								"join": "",
+								"role": "Producer",
+								"tracks": "",
+								"id": 8060887,
+								"resource_url": "https://api.discogs.com/artists/8060887"
+							}
+						],
+						"duration": "2:43"
+					},
+					{
+						"position": "5",
+						"type_": "track",
+						"title": "Ребёнок, Рождённый Сиять",
+						"extraartists": [
+							{
+								"name": "YANGY",
+								"anv": "",
+								"join": "",
+								"role": "Producer",
+								"tracks": "",
+								"id": 8060888,
+								"resource_url": "https://api.discogs.com/artists/8060888"
+							}
+						],
+						"duration": "3:22"
+					},
+					{
+						"position": "6",
+						"type_": "track",
+						"title": "Минимал",
+						"extraartists": [
+							{
+								"name": "Muzza (3)",
+								"anv": "",
+								"join": "",
+								"role": "Producer",
+								"tracks": "",
+								"id": 8060887,
+								"resource_url": "https://api.discogs.com/artists/8060887"
+							}
+						],
+						"duration": "3:22"
+					},
+					{
+						"position": "7",
+						"type_": "track",
+						"title": "Nokia",
+						"extraartists": [
+							{
+								"name": "empaldo",
+								"anv": "",
+								"join": "",
+								"role": "Producer",
+								"tracks": "",
+								"id": 8060889,
+								"resource_url": "https://api.discogs.com/artists/8060889"
+							}
+						],
+						"duration": "2:18"
+					},
+					{
+						"position": "8",
+						"type_": "track",
+						"title": "Hey, Guys (G-Pol Remix)",
+						"extraartists": [
+							{
+								"name": "G-Pol",
+								"anv": "",
+								"join": "",
+								"role": "Remix",
+								"tracks": "",
+								"id": 6673723,
+								"resource_url": "https://api.discogs.com/artists/6673723"
+							}
+						],
+						"duration": "2:59"
+					},
+					{
+						"position": "9",
+						"type_": "track",
+						"title": "Растворитель",
+						"extraartists": [
+							{
+								"name": "thunder6",
+								"anv": "",
+								"join": "",
+								"role": "Producer",
+								"tracks": "",
+								"id": 7740732,
+								"resource_url": "https://api.discogs.com/artists/7740732"
+							}
+						],
+						"duration": "2:59"
+					}
+				],
+				"images": [
+					{
+						"type": "secondary",
+						"uri": "https://i.discogs.com/WugwIyFH0edQV9ExSoR2FcUk7gR6cofS_rLc-4Ol4JE/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1NzI2/OTI4LTE1OTY2NjAx/NTQtNzI0Ni5qcGVn.jpeg",
+						"resource_url": "https://i.discogs.com/WugwIyFH0edQV9ExSoR2FcUk7gR6cofS_rLc-4Ol4JE/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1NzI2/OTI4LTE1OTY2NjAx/NTQtNzI0Ni5qcGVn.jpeg",
+						"uri150": "https://i.discogs.com/xNpgHikbEDx4-PY7phQRdUCIkAysX35eYfQwLg6ZrcU/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1NzI2/OTI4LTE1OTY2NjAx/NTQtNzI0Ni5qcGVn.jpeg",
+						"width": 600,
+						"height": 600
+					}
+				],
+				"thumb": "https://i.discogs.com/xNpgHikbEDx4-PY7phQRdUCIkAysX35eYfQwLg6ZrcU/rs:fit/g:sm/q:40/h:150/w:150/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE1NzI2/OTI4LTE1OTY2NjAx/NTQtNzI0Ni5qcGVn.jpeg",
+				"estimated_weight": 0,
+				"blocked_from_sale": false,
+				"is_offensive": false
 			}
 		}
 	]

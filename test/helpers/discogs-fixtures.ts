@@ -25,7 +25,6 @@ export const discogsSearchCases: DiscogsSearchCase[] = [
 		name: 'yo-mixed-title',
 		mp3: 'test/fixtures/mp3/Элджей - Ребёнок рожденный сиять.mp3',
 		expectedReleaseId: 15726928,
-		todo: 'yo/ye bug, TODO.md item 9',
 	},
 ];
 

@@ -12,9 +12,6 @@ import {
 	searchByMp3,
 } from './helpers/discogs-fixtures.js';
 
-// Known bug, TODO.md item 9: drop `todo` once the fix makes these pass
-const yoBug = { todo: 'yo/ye bug, TODO.md item 9' };
-
 describe('findMatchingTrack', () => {
 	const tracklist = [{ title: 'Sayonara Boy' }, { title: 'Ребёнок Рождённый Сиять' }, { title: 'Розовое вино' }];
 
@@ -22,16 +19,27 @@ describe('findMatchingTrack', () => {
 		assert.equal(findMatchingTrack(tracklist, 'ребёнок рождённый сиять')?.title, 'Ребёнок Рождённый Сиять');
 	});
 
-	test('finds a track when the tag mixes yo and ye', yoBug, () => {
+	test('finds a track when the tag mixes yo and ye', () => {
 		assert.equal(findMatchingTrack(tracklist, 'ребёнок рожденный сиять')?.title, 'Ребёнок Рождённый Сиять');
 	});
 
-	test('finds a track when the tag has ye instead of every yo', yoBug, () => {
+	test('finds a track when the tag has ye instead of every yo', () => {
 		assert.equal(findMatchingTrack(tracklist, 'ребенок рожденный сиять')?.title, 'Ребёнок Рождённый Сиять');
+	});
+
+	test('ignores punctuation in the release title', () => {
+		const withComma = [{ title: 'LEGO' }, { title: 'Ребёнок, Рождённый Сиять' }];
+		assert.equal(findMatchingTrack(withComma, 'ребёнок рожденный сиять')?.title, 'Ребёнок, Рождённый Сиять');
 	});
 
 	test('does not match an unrelated title', () => {
 		assert.equal(findMatchingTrack(tracklist, 'малиновая лада'), undefined);
+	});
+
+	test('does not match anything by an empty or punctuation-only title', () => {
+		const withEmpty = [{ title: '' }, { title: '---' }, { title: 'LEGO' }];
+		assert.equal(findMatchingTrack(withEmpty, 'малиновая лада'), undefined);
+		assert.equal(findMatchingTrack(withEmpty, ''), undefined);
 	});
 });
 

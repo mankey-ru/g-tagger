@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { trPad } from './constants.js';
-import { getAllKindsOfNames } from './string-utils.js';
+import { getAllKindsOfNames, foldYo, dropYeWords } from './string-utils.js';
 
 /** Minimal HTTP client surface used here: an axios instance in prod, a fixture replayer in tests */
 export type DiscogsClient = {
@@ -15,12 +15,24 @@ export type DiscogsSearchDeps = {
 	genreDelimiter: string;
 };
 
-/** Finds the release track whose title contains the searched title or vice versa */
+/**
+ * Finds the release track whose title contains the searched title or vice versa.
+ * Compared loosely: yo equals ye (tags often have "е" where the release has "ё") and punctuation
+ * is ignored ("Ребёнок, Рождённый Сиять" on Discogs vs "Ребёнок рожденный сиять" in the tag).
+ */
 export function findMatchingTrack<T extends { title: string }>(tracklist: T[], normalizedTitle: string): T | undefined {
+	const searched = toMatchKey(normalizedTitle);
+	if (!searched) return undefined;
 	return tracklist.find((track) => {
-		const trackTitle = track.title.toLowerCase().trim();
-		return trackTitle.includes(normalizedTitle) || normalizedTitle.includes(trackTitle);
+		const trackTitle = toMatchKey(track.title);
+		return trackTitle !== '' && (trackTitle.includes(searched) || searched.includes(trackTitle));
 	});
+}
+
+function toMatchKey(title: string): string {
+	return foldYo(title.toLowerCase())
+		.replaceAll(/[^\p{L}\p{N}]+/gu, ' ')
+		.trim();
 }
 
 export async function getDataFromDiscogs(
@@ -226,6 +238,31 @@ export async function getDataFromDiscogs(
 
 		// TODO искать вообще по qValue отдельно по имени артиста и по треку, например Zolotoy Everyday - Золотой Эвридей. Если результатов немного, брать их. Учитывать длину имени трека и артиста
 
+		// Discogs matches "е" and "ё" exactly, and a tag cannot tell where the release has "ё"
+		// ("Ребёнок рожденный" vs "Ребёнок Рождённый"). So search by the words without "е" only;
+		// such a partial query is loose, so a release counts only if its tracklist has the track.
+		let requireTrackMatch = false;
+		if (!searchResponse.data?.results?.length) {
+			stage = '5.0';
+			const titleWithoutYeWords = dropYeWords(normalizedTitle);
+			if (titleWithoutYeWords && titleWithoutYeWords !== normalizedTitle) {
+				const newParams = {
+					artist: normalizedArtist,
+					track: titleWithoutYeWords,
+				};
+				logStage(`ищем из тегов артист + тайтл без слов с е/ё`, formatParams(newParams));
+				searchResponse = await client.get('/database/search', {
+					params: {
+						...newParams,
+						...paramsConst,
+					},
+				});
+				requireTrackMatch = true;
+			} else {
+				logStage(`✗ НЕ ищем без слов с е/ё, т.к. таких слов нет или остаются только они`);
+			}
+		}
+
 		if (!searchResponse.data?.results?.length) {
 			log(`${trPad}✗ Релиз не найден!`);
 			return null;
@@ -245,6 +282,9 @@ export async function getDataFromDiscogs(
 
 					if (matchingTrack) {
 						log(`${trPad}${trPad}✓ Трек найден: «${matchingTrack.title}»`);
+					} else if (requireTrackMatch) {
+						log(`${trPad}${trPad}✗ Трек НЕ найден в релизе ${releaseData.id}, неточный поиск - релиз не берём`);
+						continue;
 					} else {
 						log(
 							`${trPad}${trPad}Трек НЕ найден в релизе ${releaseData.id}, берём теги релиза не глядя. Искали название трека «${normalizedTitle}»`,

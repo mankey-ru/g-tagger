@@ -103,6 +103,22 @@ export function normalizeArtist(str: string): string {
 		.trim();
 }
 
+/** Treats "ё" as "е" for local comparisons; never send the result to Discogs, it matches them exactly */
+export function foldYo(str: string): string {
+	return str.replaceAll('ё', 'е').replaceAll('Ё', 'Е');
+}
+
+/**
+ * Drops words that contain "е" or "ё": in such a word the tag may differ from Discogs
+ * (either letter can stand on either side). Returns the remaining words, or '' if none.
+ */
+export function dropYeWords(str: string): string {
+	return str
+		.split(/\s+/)
+		.filter((word) => word && !/[еёЕЁ]/.test(word))
+		.join(' ');
+}
+
 /** Совсем тяжёлая норкомания :( */
 export function getAllKindsOfNames(tagArtist: string | undefined, tagTitle: string | undefined, fileName: string) {
 	const { filenameArtist, filenameTitle } = getArtistAndTitleFromFilename(fileName);
