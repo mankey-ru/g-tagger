@@ -16,6 +16,9 @@ Three layers. `npm test` runs all of them offline: no network, no token, no real
    - After changing search logic, re-record: `npm run record-fixtures -- <case>` (needs
      `DISCOGS_USER_TOKEN` in `.env`). Review the fixture diff: a changed response means
      Discogs data changed, not only the code.
+   - `processAudioFile` (`src/process-audio-file.ts`) is tested the same way on a temp copy of a
+     stub mp3 (`test/process-audio-file.test.ts`): which tags end up in the file, the skip for
+     an already processed file, no rewrite when tags are equal. Never run it on files in `test/fixtures/`.
 3. **Stub mp3 fixtures** - `test/fixtures/mp3/*.mp3`, made by
    `npm run make-stub-mp3 -- <real.mp3> <out.mp3>`. They keep the text tags and the
    duration (Xing frame count, shown by Explorer), and they have no real audio,
