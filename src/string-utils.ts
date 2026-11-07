@@ -178,7 +178,7 @@ type StrNameSepWithSpaces = ` ${StrNameSep} `;
 type StrNameSepWithUnderscores = `_${StrNameSep}_`;
 
 export function getSeparatorByString(
-	str: string
+	str: string,
 ): StrNameSepWithSpaces | StrNameSep | StrNameSepWithUnderscores | void {
 	const seps: StrNameSep[] = ['-', '—', '–', '٠'];
 	for (const sep of seps) {

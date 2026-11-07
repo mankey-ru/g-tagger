@@ -68,9 +68,7 @@ export async function processAudioFile(deps: ProcessAudioFileDeps, filePath: str
 			// TODO удалить нафиг date|TDAT, она видна только в фубаре правда, но ладно
 			// соответствие тегов и колонок эксплорера https://learn.microsoft.com/en-us/windows/win32/wmformat/id3-tag-support
 			const newDateValue = undefined;
-			const discogsArtists = researchResult?.discogsReleaseData?.artists
-				?.map?.((art) => art.name)
-				.join?.(', ');
+			const discogsArtists = researchResult?.discogsReleaseData?.artists?.map?.((art) => art.name).join?.(', ');
 			const discogsAlbum = researchResult?.discogsReleaseData?.title;
 			const tagsToUpdate = {
 				year: newYearValue, // по идее пишет само в TYER, но на всякий случай явно укажем тоже

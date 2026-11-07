@@ -42,7 +42,9 @@ if (stub instanceof Error) {
 }
 fs.mkdirSync(path.dirname(outPath), { recursive: true });
 fs.writeFileSync(outPath, stub);
-console.log(`${outPath}: ${stub.length} bytes, ${(durationMs / 1000).toFixed(1)} s, tags: ${Object.keys(tags).join(', ')}`);
+console.log(
+	`${outPath}: ${stub.length} bytes, ${(durationMs / 1000).toFixed(1)} s, tags: ${Object.keys(tags).join(', ')}`,
+);
 
 /** Silent frame; with xingFrameCount it also carries a Xing header (frames + bytes fields) */
 function makeFrame(xingFrameCount?: number): Buffer {

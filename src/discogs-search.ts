@@ -225,9 +225,7 @@ export async function getDataFromDiscogs(
 							},
 						});
 					} else {
-						logStage(
-							`✗ НЕ ищем НЕСТРОГО из имени файла артист + тайтлОбрез, т.к. тайтлОбрез совпадает`,
-						);
+						logStage(`✗ НЕ ищем НЕСТРОГО из имени файла артист + тайтлОбрез, т.к. тайтлОбрез совпадает`);
 					}
 				}
 			} else {
@@ -283,7 +281,9 @@ export async function getDataFromDiscogs(
 					if (matchingTrack) {
 						log(`${trPad}${trPad}✓ Трек найден: «${matchingTrack.title}»`);
 					} else if (requireTrackMatch) {
-						log(`${trPad}${trPad}✗ Трек НЕ найден в релизе ${releaseData.id}, неточный поиск - релиз не берём`);
+						log(
+							`${trPad}${trPad}✗ Трек НЕ найден в релизе ${releaseData.id}, неточный поиск - релиз не берём`,
+						);
 						continue;
 					} else {
 						log(

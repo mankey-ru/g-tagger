@@ -44,7 +44,7 @@ export class JsonArrayLogger<T = unknown> {
 						const logFilePath = path.resolve(this.stream.path.toString());
 						const copyCommand = `npm run copy-notfound -- -i ${logFilePath.replaceAll(/\\/g, '\\\\')}`;
 						console.log(
-							`${trPad}Лог JSON сохранён в ${logFilePath}. Команда копирования ненайденных:${copyCommand}`
+							`${trPad}Лог JSON сохранён в ${logFilePath}. Команда копирования ненайденных:${copyCommand}`,
 						);
 						resolve();
 					});
