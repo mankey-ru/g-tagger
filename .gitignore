@@ -16,6 +16,5 @@ dist
 # Local-only files
 *.lnk
 tmp/
-AGENTS.md
 test-tracks/
 .claude/

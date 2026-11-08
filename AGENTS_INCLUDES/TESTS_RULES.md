@@ -1,4 +1,4 @@
-# Testing Rules
+# Test rules (g-tagger)
 
 ## Strategy
 
