@@ -54,3 +54,8 @@ Notes:
 - `npm run typecheck` - types of `src/`, `test/` and `scripts/`
 - `npm run record-fixtures [-- <case>]` - re-record Discogs responses after changing search logic (needs `.env`)
 - `npm run make-stub-mp3 -- <real.mp3> <out.mp3>` - make a stub mp3 fixture from a real track
+
+## Author
+
+- GitHub: https://github.com/mankey-ru
+- LinkedIn: https://www.linkedin.com/in/pavel-pro
